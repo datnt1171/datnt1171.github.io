@@ -1,44 +1,37 @@
 import React from "react";
 import '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faReact, faDocker, faPython } from '@fortawesome/free-brands-svg-icons';
+import { faPython } from '@fortawesome/free-brands-svg-icons';
+import { faDiagramProject, faDatabase } from '@fortawesome/free-solid-svg-icons';
 import Chip from '@mui/material/Chip';
 import '../assets/styles/Expertise.scss';
 
 const labelsFirst = [
-    "React",
-    "TypeScript",
-    "JavaScript",
-    "HTML5",
-    "CSS3",
-    "SASS",
-    "Flask",
-    "Python",
-    "SQL",
-    "PostgreSQL",
-    "Postman"
+    "BPMN",
+    "EFGP BPM",
+    "ERP",
+    "ISO 9001",
+    "ISO 14001",
 ];
 
 const labelsSecond = [
-    "Git",
-    "GitHub Actions",
-    "Docker",
-    "AWS",
-    "Azure",
-    "Linux",
-    "Snowflake",
-    "Pandas",
-    "Selenium",
+    "Airflow",
+    "dbt",
+    "ETL",
+    "SCD2",
+    "PostgreSQL",
+    "SQL Server",
+    "Superset",
 ];
 
 const labelsThird = [
-    "OpenAI",
-    "Groq",
-    "LangChain",
-    "Qdrant",
-    "Hugging Face",
-    "LlamaIndex",
-    "Streamlit",
+    "Python",
+    "Django REST Framework",
+    "TypeScript",
+    "Docker",
+    "Nginx",
+    "Cloudflare",
+    "Git",
 ];
 
 function Expertise() {
@@ -48,9 +41,9 @@ function Expertise() {
             <h1>Expertise</h1>
             <div className="skills-grid">
                 <div className="skill">
-                    <FontAwesomeIcon icon={faReact} size="3x"/>
-                    <h3>Full Stack Web Development</h3>
-                    <p>I have built a diverse array of web applications from scratch using modern technologies such as React and Flask. I have a strong proficiency in the SDLC process and frontend + backend development.</p>
+                    <FontAwesomeIcon icon={faDiagramProject} size="3x"/>
+                    <h3>Process Digitalization & BPM</h3>
+                    <p>I map manual, paper-based ISO processes into BPMN and implement them as digital workflows in a BPM system. I have digitalized 20 processes across 5 departments, eliminating about 2,500 paper forms a month and cutting repeated data entry to a single entry.</p>
                     <div className="flex-chips">
                         <span className="chip-title">Tech stack:</span>
                         {labelsFirst.map((label, index) => (
@@ -60,9 +53,9 @@ function Expertise() {
                 </div>
 
                 <div className="skill">
-                    <FontAwesomeIcon icon={faDocker} size="3x"/>
-                    <h3>DevOps & Automation</h3>
-                    <p>Once the application is built, I help clients set up DevOps testing, CI/CD pipelines, and deployment automation to support the successful Go-Live.</p>
+                    <FontAwesomeIcon icon={faDatabase} size="3x"/>
+                    <h3>Data Engineering & BI</h3>
+                    <p>I build ELT pipelines that load ERP and BPM data into a warehouse (20+ tables) using Airflow and dbt, modeled with Kimball and SCD2. On top of it I deliver 25+ dashboards that track sales, order fulfillment, scrap rate and turnaround time.</p>
                     <div className="flex-chips">
                         <span className="chip-title">Tech stack:</span>
                         {labelsSecond.map((label, index) => (
@@ -73,8 +66,8 @@ function Expertise() {
 
                 <div className="skill">
                     <FontAwesomeIcon icon={faPython} size="3x"/>
-                    <h3>GenAI & LLM</h3>
-                    <p>Stay relevant in the market by leveraging the latest AI models in your projects. I have professional experience building enterprise grade GenAI-enabled solutions to empower intelligent decision making.</p>
+                    <h3>Internal Software Development</h3>
+                    <p>I design, build and deploy internal web applications end to end. One of them serves about 100 field technicians and 10 drivers for daily reports and trip logs, and replaced copy-paste reporting with real-time visibility for managers.</p>
                     <div className="flex-chips">
                         <span className="chip-title">Tech stack:</span>
                         {labelsThird.map((label, index) => (
