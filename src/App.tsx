@@ -6,7 +6,7 @@ import {
   Project,
   Contact,
   Navigation,
-  Footer,
+//   Footer,
 } from "./components";
 import FadeIn from './components/FadeIn';
 import './index.scss';
@@ -36,7 +36,7 @@ function App() {
             <Project/>
             <Contact/>
         </FadeIn>
-        <Footer />
+        {/* <Footer /> */}
     </div>
     );
 }
