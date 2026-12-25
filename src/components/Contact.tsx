@@ -1,13 +1,21 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import '../assets/styles/Contact.scss';
-// import emailjs from '@emailjs/browser';
+import emailjs from '@emailjs/browser';
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SendIcon from '@mui/icons-material/Send';
 import TextField from '@mui/material/TextField';
 
-function Contact() {
+// Fill these in from your EmailJS dashboard. The public key is meant to be
+// used in the browser; restrict it to your site's domain in the dashboard.
+const EMAILJS_SERVICE_ID = 'service_qwzp2yd';
+const EMAILJS_TEMPLATE_ID = 'template_mm2mg69';
+const EMAILJS_PUBLIC_KEY = '5jYbcytfwEPjnA8e8';
 
+type Status = 'idle' | 'sending' | 'success' | 'error';
+
+function Contact() {
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [message, setMessage] = useState<string>('');
@@ -16,37 +24,40 @@ function Contact() {
   const [emailError, setEmailError] = useState<boolean>(false);
   const [messageError, setMessageError] = useState<boolean>(false);
 
-  const form = useRef();
+  const [status, setStatus] = useState<Status>('idle');
 
-  const sendEmail = (e: any) => {
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    setNameError(name === '');
-    setEmailError(email === '');
-    setMessageError(message === '');
+    const nameMissing = name.trim() === '';
+    const emailMissing = email.trim() === '';
+    const messageMissing = message.trim() === '';
 
-    /* Uncomment below if you want to enable the emailJS */
+    setNameError(nameMissing);
+    setEmailError(emailMissing);
+    setMessageError(messageMissing);
 
-    // if (name !== '' && email !== '' && message !== '') {
-    //   var templateParams = {
-    //     name: name,
-    //     email: email,
-    //     message: message
-    //   };
+    if (nameMissing || emailMissing || messageMissing) return;
 
-    //   console.log(templateParams);
-    //   emailjs.send('service_id', 'template_id', templateParams, 'api_key').then(
-    //     (response) => {
-    //       console.log('SUCCESS!', response.status, response.text);
-    //     },
-    //     (error) => {
-    //       console.log('FAILED...', error);
-    //     },
-    //   );
-    //   setName('');
-    //   setEmail('');
-    //   setMessage('');
-    // }
+    setStatus('sending');
+    emailjs
+      .send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        { name: name.trim(), email: email.trim(), message: message.trim() },
+        EMAILJS_PUBLIC_KEY,
+      )
+      .then(
+        () => {
+          setStatus('success');
+          setName('');
+          setEmail('');
+          setMessage('');
+        },
+        () => {
+          setStatus('error');
+        },
+      );
   };
 
   return (
@@ -54,18 +65,18 @@ function Contact() {
       <div className="items-container">
         <div className="contact_wrapper">
           <h1>Contact Me</h1>
-          <p>Got a project waiting to be realized? Let's collaborate and make it happen!</p>
+          <p>I'm open to roles in process digitalization, data engineering and BI. Send me a message and I'll get back to you.</p>
           <Box
-            ref={form}
             component="form"
             noValidate
             autoComplete="off"
             className='contact-form'
+            onSubmit={sendEmail}
           >
             <div className='form-flex'>
               <TextField
                 required
-                id="outlined-required"
+                id="contact-name"
                 label="Your Name"
                 placeholder="What's your name?"
                 value={name}
@@ -77,7 +88,7 @@ function Contact() {
               />
               <TextField
                 required
-                id="outlined-required"
+                id="contact-email"
                 label="Email / Phone"
                 placeholder="How can I reach you?"
                 value={email}
@@ -90,7 +101,7 @@ function Contact() {
             </div>
             <TextField
               required
-              id="outlined-multiline-static"
+              id="contact-message"
               label="Message"
               placeholder="Send me any inquiries or questions"
               multiline
@@ -103,9 +114,20 @@ function Contact() {
               error={messageError}
               helperText={messageError ? "Please enter the message" : ""}
             />
-            <Button variant="contained" endIcon={<SendIcon />} onClick={sendEmail}>
-              Send
+            <Button
+              type="submit"
+              variant="contained"
+              endIcon={<SendIcon />}
+              disabled={status === 'sending'}
+            >
+              {status === 'sending' ? 'Sending...' : 'Send'}
             </Button>
+            {status === 'success' && (
+              <Alert severity="success">Thanks! Your message has been sent.</Alert>
+            )}
+            {status === 'error' && (
+              <Alert severity="error">Something went wrong. Please try again or email me directly.</Alert>
+            )}
           </Box>
         </div>
       </div>

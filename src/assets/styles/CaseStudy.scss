@@ -1,0 +1,138 @@
+.cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.cs-card {
+  background: white;
+  color: rgb(39, 40, 34);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  text-align: left;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  .cs-tagline {
+    margin-bottom: 16px;
+  }
+}
+
+.cs-facts {
+  margin: 0 0 20px;
+
+  .cs-fact {
+    display: flex;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e5e5;
+
+    dt {
+      flex: 0 0 90px;
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+}
+
+.cs-detail {
+  margin-top: 24px;
+  border-top: 2px solid #5000ca;
+  padding-top: 8px;
+
+  section {
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    color: #5000ca;
+    margin-bottom: 8px;
+  }
+
+  h4 {
+    margin: 12px 0 4px;
+  }
+
+  ul,
+  ol {
+    padding-left: 22px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+}
+
+.cs-table-wrapper {
+  overflow-x: auto;
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f3eefc;
+  }
+}
+
+.cs-decision {
+  background: #faf8ff;
+  border-left: 4px solid #5000ca;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.cs-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cs-figure {
+  margin: 0;
+
+  img {
+    max-width: 100%;
+    border: 1px solid #ddd;
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
+  }
+}
+
+.cs-figure-placeholder {
+  border: 2px dashed #b9a3e6;
+  border-radius: 6px;
+  padding: 32px 16px;
+  text-align: center;
+  color: #6b5a8e;
+}
+
+@media (max-width: 600px) {
+  .cs-facts .cs-fact {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
