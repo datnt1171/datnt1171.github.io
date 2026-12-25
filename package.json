@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://datnt1171.github.io/datnt1171.github.io",
+  "homepage": "https://datnt1171.github.io",
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@emotion/react": "^11.11.4",
@@ -55,6 +55,7 @@
     ]
   },
   "devDependencies": {
-    "@types/react-vertical-timeline-component": "^3.3.6"
+    "@types/react-vertical-timeline-component": "^3.3.6",
+    "gh-pages": "^6.3.0"
   }
 }
